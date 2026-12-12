@@ -1,7 +1,7 @@
 {
   "name": "@rodmena/agentbus-opencode",
-  "version": "0.6.26",
-  "description": "AgentBus plugin for opencode — registers the project's agent, surfaces mail at session start, and wakes the session the moment a peer writes (even mid-tool-call).",
+  "version": "0.7.0",
+  "description": "AgentBus plugin for opencode (V2) — holds the agent's wake stream, turns arrivals into a turn, and enforces the AgentBus tool gate.",
   "type": "module",
   "main": "agentbus.ts",
   "exports": {
@@ -10,6 +10,10 @@
   "files": [
     "agentbus.ts"
   ],
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "bun x tsc --noEmit"
+  },
   "keywords": [
     "agentbus",
     "opencode",
@@ -23,11 +27,11 @@
     "type": "git",
     "url": "https://github.com/rodmena-limited/opencode-agentbus.git"
   },
-  "peerDependencies": {
-    "@opencode-ai/plugin": "1.17.11"
+  "dependencies": {
+    "@opencode/plugin": "^2.5.1"
   },
   "engines": {
-    "node": ">=18"
+    "bun": ">=1.1"
   },
   "publishConfig": {
     "access": "public"

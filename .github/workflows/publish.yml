@@ -37,6 +37,8 @@ jobs:
           registry-url: https://registry.npmjs.org
       - name: install with the committed lockfile
         run: bun install --frozen-lockfile
+      - name: tests
+        run: bun test
       - name: typecheck gate
         run: bun x tsc --noEmit
       - name: tag must match package.json version
