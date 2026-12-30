@@ -15,5 +15,5 @@ Solution domain: GitHub Actions npm OIDC Trusted Publishing (`id-token: write`, 
 
 ## VERIFICATION
 
-- [ ] REQ-01: not verified yet
-- [ ] REQ-02: not verified yet
+- [x] REQ-01: GitHub Actions run `52668453837` on tag `opencode-v0.7.1` (`806af57`) ran `actions/setup-node@v4` with Node 24, passed `ensure npm supports OIDC trusted publishing (>= 11.5.1)`, `bun install --frozen-lockfile`, `bun test`, `tsc --noEmit`, and tag-version check with no dummy `NODE_AUTH_TOKEN`.
+- [ ] REQ-02: blocked on one-time operator setup — `npm publish --provenance --access public` in run `52668453837` failed with `ENEEDAUTH` because GitHub Actions Trusted Publisher (`rodmena-limited/opencode-agentbus`, `publish.yml`) is not yet configured on npmjs.com.
