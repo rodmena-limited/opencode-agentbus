@@ -33,8 +33,15 @@ jobs:
           bun-version: latest
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
-          registry-url: https://registry.npmjs.org
+          node-version: 24
+      - name: ensure npm supports OIDC trusted publishing (>= 11.5.1)
+        run: |
+          npm --version
+          node -e '
+            const [maj, min, pat] = require("child_process").execSync("npm --version", {encoding:"utf8"}).trim().split(".").map(Number);
+            if (maj < 11 || (maj === 11 && (min < 5 || (min === 5 && pat < 1)))) process.exit(1);
+          ' || npm install -g npm@latest
+          npm --version
       - name: install with the committed lockfile
         run: bun install --frozen-lockfile
       - name: tests
