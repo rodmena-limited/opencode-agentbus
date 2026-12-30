@@ -60,10 +60,14 @@ jobs:
         run: npm publish --provenance --access public
       - name: verify the SERVED artifact, not the exit code
         run: |
-          sleep 20
-          served="$(npm view @rodmena/agentbus-opencode@"${GITHUB_REF_NAME#opencode-v}" version 2>/dev/null || true)"
-          if [ "$served" != "${GITHUB_REF_NAME#opencode-v}" ]; then
-            echo "registry does not serve ${GITHUB_REF_NAME#opencode-v} yet (got '$served')"
-            exit 1
-          fi
-          echo "registry serves $served"
+          want="${GITHUB_REF_NAME#opencode-v}"
+          for i in $(seq 1 18); do
+            served="$(npm view "@rodmena/agentbus-opencode@${want}" version 2>/dev/null || true)"
+            if [ "$served" = "$want" ]; then
+              echo "registry serves $served"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "registry does not serve ${want} after 180s (got '${served}')"
+          exit 1
