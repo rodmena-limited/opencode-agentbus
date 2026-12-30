@@ -1,3 +1,4 @@
 node_modules/
 .issue.db
+.issue.db-*
 *.log
